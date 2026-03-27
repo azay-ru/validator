@@ -1,0 +1,22 @@
+{
+    "name": "azay/validator",
+    "description": "Simple validator",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "azay-ru",
+            "email": "azay.dev@inbox.ru"
+        }
+    ],
+    "keywords": ["validator"],
+    "require": {
+        "php": ">=7.0",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Azay\\": "src/"
+        }
+    }
+}

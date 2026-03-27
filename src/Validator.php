@@ -9,6 +9,7 @@ use Exception;
 final class Validator
 {
     const ERROR_CODE = 400;
+    private $value;
 
     /**
      * @throws Exception
@@ -22,8 +23,13 @@ final class Validator
         foreach ($rules as $field => $validator) {
             $item = $body[$field] ?? null;
 
-            // Строка = regexp
-            if (is_string($validator)) {
+            $this->setValue($item);
+
+
+            if (is_array($validator)) {
+
+            } // Строка = regexp
+            elseif (is_string($validator)) {
                 if (is_null($item)) {
                     throw new Exception("Required field '$field' is missing", self::ERROR_CODE);
                 }
@@ -47,5 +53,20 @@ final class Validator
         return $isFilter
             ? $filteredBody
             : $body;
+    }
+
+    private function setValue($value): void
+    {
+        $this->value = $value;
+    }
+
+    public function int($param): bool
+    {
+        return is_int($param);
+    }
+
+    public function interval(integer $min = 0, integer $max = PHP_INT_MAX): bool
+    {
+        return true;
     }
 }
